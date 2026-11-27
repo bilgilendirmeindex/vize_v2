@@ -1,0 +1,2758 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Schengen &amp; İtalya Vize Rehberi – Klasik Başvuru Paneli</title>
+    <style>
+        /* ==================== TEMEL SIFIRLAMA VE TASARIM DEĞİŞKENLERİ ==================== */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg-page: #fcfcfc;
+            --bg-card: #ffffff;
+            --bg-subtle: #f8fafc;
+            --bg-muted: #f1f5f9;
+            --border-color: #e2e8f0;
+            --border-strong: #cbd5e1;
+
+            --text-main: #0f172a;
+            --text-secondary: #334155;
+            --text-muted: #64748b;
+
+            --navy: #1e3a8a;
+            --navy-hover: #172554;
+            --navy-soft: #eff6ff;
+            --navy-border: #bfdbfe;
+
+            --emerald: #059669;
+            --emerald-soft: #ecfdf5;
+            --emerald-border: #a7f3d0;
+
+            --amber: #b45309;
+            --amber-soft: #fffbeb;
+            --amber-border: #fde68a;
+
+            --danger: #dc2626;
+            --danger-soft: #fef2f2;
+            --danger-border: #fecaca;
+
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 14px;
+            --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+            --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.06);
+        }
+
+        html {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            line-height: 1.5;
+            -webkit-text-size-adjust: 100%;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            background-color: var(--bg-page);
+        }
+
+        /* Üst İnce Vurgu Şeridi */
+        .top-accent-line {
+            height: 4px;
+            width: 100%;
+            background: linear-gradient(90deg, #1e3a8a 0%, #2563eb 50%, #059669 100%);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        /* ==================== ÜST BAŞLIK VE ÖZET ŞERİDİ ==================== */
+        .app-header {
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border-color);
+            padding: 18px 0 16px 0;
+        }
+
+        .header-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .brand-wrap {
+            flex: 1 1 320px;
+            min-width: 0;
+        }
+
+        .app-title {
+            font-size: clamp(1.2rem, 2.4vw, 1.6rem);
+            font-weight: 800;
+            color: var(--text-main);
+            letter-spacing: -0.02em;
+            line-height: 1.25;
+        }
+
+        .app-subtitle {
+            font-size: 13.5px;
+            color: var(--text-muted);
+            margin-top: 3px;
+        }
+
+        .header-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .save-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--emerald);
+            background: var(--emerald-soft);
+            border: 1px solid var(--emerald-border);
+            padding: 5px 10px;
+            border-radius: 999px;
+            transition: opacity 0.2s ease;
+        }
+
+        .save-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--emerald);
+        }
+
+        /* ==================== HIZLI KURULUM ÇUBUĞU ==================== */
+        .setup-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+            gap: 10px;
+            padding: 12px;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            margin-bottom: 14px;
+        }
+
+        .setup-field {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            min-width: 0;
+        }
+
+        .setup-label {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-muted);
+        }
+
+        .input-control, .select-control {
+            width: 100%;
+            min-width: 0;
+            padding: 8px 10px;
+            font-size: 13.5px;
+            font-weight: 500;
+            color: var(--text-main);
+            background: var(--bg-card);
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius-sm);
+            font-family: inherit;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .input-control:focus, .select-control:focus {
+            outline: none;
+            border-color: var(--navy);
+            box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.1);
+        }
+
+        /* ==================== KOMPAKT KPI ŞERİDİ ==================== */
+        .kpi-strip {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 10px;
+        }
+
+        .kpi-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 12px 14px;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: var(--shadow-xs);
+        }
+
+        .kpi-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+
+        .kpi-label {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-muted);
+        }
+
+        .kpi-value {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--text-main);
+            line-height: 1.2;
+        }
+
+        .kpi-sub {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: 4px;
+            line-height: 1.35;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 7px;
+            background: var(--bg-muted);
+            border-radius: 999px;
+            overflow: hidden;
+            margin: 6px 0 4px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--emerald);
+            width: 0%;
+            transition: width 0.25s ease;
+        }
+
+        /* ==================== BUTONLAR ==================== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 8px 13px;
+            font-size: 13px;
+            font-weight: 600;
+            border-radius: var(--radius-sm);
+            border: 1px solid transparent;
+            cursor: pointer;
+            font-family: inherit;
+            white-space: nowrap;
+            transition: all 0.15s ease;
+        }
+
+        .btn-navy {
+            background: var(--navy);
+            color: #ffffff;
+        }
+        .btn-navy:hover { background: var(--navy-hover); }
+
+        .btn-outline {
+            background: var(--bg-card);
+            color: var(--text-secondary);
+            border-color: var(--border-strong);
+        }
+        .btn-outline:hover {
+            background: var(--bg-muted);
+            color: var(--text-main);
+        }
+
+        .btn-danger-ghost {
+            background: var(--danger-soft);
+            color: var(--danger);
+            border-color: var(--danger-border);
+        }
+        .btn-danger-ghost:hover {
+            background: #fee2e2;
+        }
+
+        .btn-sm {
+            padding: 6px 10px;
+            font-size: 12px;
+        }
+
+        /* ==================== YAPIŞKAN ÜST SEKME ÇUBUĞU ==================== */
+        .tabs-sticky-bar {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(6px);
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: var(--shadow-xs);
+        }
+
+        .tabs-nav {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            overflow-x: auto;
+            padding: 9px 0;
+            scrollbar-width: none;
+            -webkit-overflow-scrolling: touch;
+        }
+        .tabs-nav::-webkit-scrollbar { display: none; }
+
+        .tab-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 9px 14px;
+            border-radius: var(--radius-sm);
+            border: 1px solid transparent;
+            background: transparent;
+            color: var(--text-secondary);
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            font-family: inherit;
+            transition: all 0.15s ease;
+        }
+
+        .tab-btn:hover {
+            background: var(--bg-muted);
+            color: var(--text-main);
+        }
+
+        .tab-btn.active {
+            background: var(--navy);
+            color: #ffffff;
+            border-color: var(--navy);
+        }
+
+        .tab-count {
+            font-size: 11px;
+            font-weight: 800;
+            padding: 2px 7px;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.08);
+            color: var(--text-secondary);
+        }
+
+        .tab-btn.active .tab-count {
+            background: rgba(255, 255, 255, 0.22);
+            color: #ffffff;
+        }
+
+        /* ==================== ANA İÇERİK ALANI ==================== */
+        .main-content {
+            flex: 1;
+            padding: 22px 0 48px 0;
+        }
+
+        .tab-panel {
+            display: none;
+        }
+        .tab-panel.active {
+            display: block;
+        }
+
+        /* ==================== SEKME 1: ARAMA, FİLTRE VE AKORDİYONLAR ==================== */
+        .toolbar-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 14px;
+            margin-bottom: 18px;
+            box-shadow: var(--shadow-xs);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .toolbar-top {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .search-box {
+            position: relative;
+            flex: 1 1 260px;
+            min-width: 0;
+        }
+
+        .search-box input {
+            padding-right: 34px;
+        }
+
+        .search-clear {
+            position: absolute;
+            right: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 15px;
+            padding: 4px;
+            display: none;
+        }
+
+        .filter-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+        }
+
+        .filter-pill {
+            padding: 7px 12px;
+            border-radius: 999px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-subtle);
+            color: var(--text-secondary);
+            font-size: 12.5px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.15s ease;
+        }
+
+        .filter-pill:hover {
+            background: var(--bg-muted);
+            color: var(--text-main);
+        }
+
+        .filter-pill.active {
+            background: var(--navy);
+            color: #ffffff;
+            border-color: var(--navy);
+        }
+
+        /* Akordiyon Aşamaları */
+        .phase-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            margin-bottom: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow-xs);
+        }
+
+        .phase-header {
+            width: 100%;
+            background: var(--bg-card);
+            border: none;
+            border-bottom: 1px solid var(--border-color);
+            padding: 15px 18px;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            font-family: inherit;
+            transition: background-color 0.15s ease;
+        }
+
+        .phase-header:hover {
+            background: var(--bg-subtle);
+        }
+
+        .phase-header.collapsed {
+            border-bottom: none;
+        }
+
+        .phase-head-left {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .phase-meta-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 4px;
+        }
+
+        .phase-tag {
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--navy);
+            background: var(--navy-soft);
+            border: 1px solid var(--navy-border);
+            padding: 2px 8px;
+            border-radius: 6px;
+        }
+
+        .phase-progress-badge {
+            font-size: 11.5px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 6px;
+            background: var(--bg-muted);
+            color: var(--text-secondary);
+        }
+
+        .phase-progress-badge.all-done {
+            background: var(--emerald-soft);
+            color: var(--emerald);
+            border: 1px solid var(--emerald-border);
+        }
+
+        .phase-title {
+            font-size: 15.5px;
+            font-weight: 800;
+            color: var(--text-main);
+            line-height: 1.3;
+        }
+
+        .phase-desc {
+            font-size: 12.5px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .phase-chevron {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-subtle);
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            flex-shrink: 0;
+            transition: transform 0.2s ease;
+        }
+
+        .phase-header.collapsed .phase-chevron {
+            transform: rotate(-90deg);
+        }
+
+        .phase-body {
+            padding: 12px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            background: var(--bg-page);
+        }
+
+        .phase-body.hidden {
+            display: none;
+        }
+
+        /* Kontrol Maddesi Satırı */
+        .doc-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 13px 14px;
+            transition: border-color 0.15s ease, background-color 0.15s ease;
+        }
+
+        .doc-item:hover {
+            border-color: var(--border-strong);
+        }
+
+        .doc-item.checked {
+            background: var(--emerald-soft);
+            border-color: var(--emerald-border);
+        }
+
+        .doc-item-main {
+            display: flex;
+            align-items: flex-start;
+            gap: 13px;
+        }
+
+        /* Büyük Dokunmatik Checkbox */
+        .chk-label {
+            position: relative;
+            width: 24px;
+            height: 24px;
+            flex-shrink: 0;
+            margin-top: 2px;
+            cursor: pointer;
+        }
+
+        .chk-label input {
+            position: absolute;
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .chk-box {
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            border: 2px solid #94a3b8;
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.15s ease;
+        }
+
+        .chk-label input:checked + .chk-box {
+            background: var(--emerald);
+            border-color: var(--emerald);
+        }
+
+        .chk-box svg {
+            width: 15px;
+            height: 15px;
+            stroke: #ffffff;
+            stroke-width: 3;
+            fill: none;
+            display: none;
+        }
+
+        .chk-label input:checked + .chk-box svg {
+            display: block;
+        }
+
+        .doc-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .doc-top-line {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 5px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .badge-ready {
+            background: var(--bg-muted);
+            color: var(--text-secondary);
+        }
+
+        .badge-timing {
+            background: var(--amber-soft);
+            color: var(--amber);
+            border: 1px solid var(--amber-border);
+        }
+
+        .badge-critical {
+            background: var(--navy-soft);
+            color: var(--navy);
+            border: 1px solid var(--navy-border);
+        }
+
+        .doc-title {
+            font-size: 14.5px;
+            font-weight: 700;
+            color: var(--text-main);
+            cursor: pointer;
+            line-height: 1.35;
+        }
+
+        .doc-item.checked .doc-title {
+            text-decoration: line-through;
+            color: var(--text-muted);
+        }
+
+        .doc-desc {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-top: 4px;
+            line-height: 1.5;
+        }
+
+        .doc-actions-row {
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .note-toggle-btn {
+            background: none;
+            border: none;
+            color: var(--navy);
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 2px 0;
+            font-family: inherit;
+        }
+        .note-toggle-btn:hover { text-decoration: underline; }
+
+        .note-area {
+            margin-top: 8px;
+            display: none;
+        }
+        .note-area.open {
+            display: block;
+        }
+
+        /* ==================== SEKME 2: ZAMANLAMA VE STRATEJİ REHBERİ ==================== */
+        .section-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 18px 20px;
+            margin-bottom: 18px;
+            box-shadow: var(--shadow-xs);
+        }
+
+        .section-title {
+            font-size: 17px;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 4px;
+        }
+
+        .section-subtitle {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+        }
+
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+        }
+
+        .calendar-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 560px;
+            font-size: 13.5px;
+        }
+
+        .calendar-table th {
+            background: var(--bg-subtle);
+            color: var(--text-secondary);
+            font-size: 11.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            text-align: left;
+            padding: 11px 14px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .calendar-table td {
+            padding: 12px 14px;
+            border-bottom: 1px solid var(--border-color);
+            vertical-align: top;
+            color: var(--text-main);
+        }
+
+        .calendar-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .date-pill {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 12.5px;
+            font-weight: 700;
+            background: var(--navy-soft);
+            color: var(--navy);
+            border: 1px solid var(--navy-border);
+            white-space: nowrap;
+        }
+
+        .date-pill.amber {
+            background: var(--amber-soft);
+            color: var(--amber);
+            border-color: var(--amber-border);
+        }
+
+        .date-pill.emerald {
+            background: var(--emerald-soft);
+            color: var(--emerald);
+            border-color: var(--emerald-border);
+        }
+
+        .strategy-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 14px;
+        }
+
+        .strategy-card {
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .strategy-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 26px;
+            height: 26px;
+            border-radius: 7px;
+            background: var(--navy);
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        .strategy-head {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .strategy-title {
+            font-size: 14.5px;
+            font-weight: 800;
+            color: var(--text-main);
+            line-height: 1.3;
+        }
+
+        .strategy-list {
+            padding-left: 18px;
+            font-size: 13px;
+            color: var(--text-secondary);
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        /* ==================== SEKME 3: KLASİK DİLEKÇE OLUŞTURUCU ==================== */
+        .petition-form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .field-group {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            min-width: 0;
+        }
+
+        .field-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .letters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 18px;
+        }
+
+        .letter-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-xs);
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .letter-card-head {
+            background: var(--bg-subtle);
+            border-bottom: 1px solid var(--border-color);
+            padding: 13px 16px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .letter-card-title {
+            font-size: 14.5px;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .letter-card-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .letter-preview {
+            padding: 18px;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 13px;
+            line-height: 1.7;
+            color: var(--text-main);
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            background: #ffffff;
+            flex: 1;
+        }
+
+        /* ==================== SEKME 4: DOSYA DİZİLİM SIRASI ==================== */
+        .folder-reminder {
+            background: var(--amber-soft);
+            border: 1px solid var(--amber-border);
+            color: #78350f;
+            border-radius: var(--radius-md);
+            padding: 14px 16px;
+            margin-bottom: 16px;
+            font-size: 13.5px;
+            line-height: 1.5;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .folder-progress-box {
+            background: #ffffff;
+            border: 1px solid var(--amber-border);
+            border-radius: var(--radius-sm);
+            padding: 8px 14px;
+            font-weight: 800;
+            color: var(--navy);
+            white-space: nowrap;
+        }
+
+        .stack-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .stack-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 13px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 14px 16px;
+            cursor: pointer;
+            transition: border-color 0.15s ease, background-color 0.15s ease;
+        }
+
+        .stack-item:hover {
+            border-color: var(--border-strong);
+        }
+
+        .stack-item.checked {
+            background: var(--emerald-soft);
+            border-color: var(--emerald-border);
+        }
+
+        .stack-num {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background: var(--navy);
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .stack-item.checked .stack-num {
+            background: var(--emerald);
+        }
+
+        .stack-title {
+            font-size: 14.5px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .stack-item.checked .stack-title {
+            text-decoration: line-through;
+            color: var(--text-muted);
+        }
+
+        .stack-detail {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-top: 3px;
+        }
+
+        /* ==================== MODAL VE TOAST ==================== */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+            z-index: 100;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .modal-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-color);
+            max-width: 440px;
+            width: 100%;
+            padding: 20px;
+            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #0f172a;
+            color: #ffffff;
+            padding: 10px 16px;
+            border-radius: var(--radius-sm);
+            font-size: 13px;
+            font-weight: 600;
+            z-index: 120;
+            box-shadow: var(--shadow-sm);
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(8px);
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ==================== MOBİL UYUMLULUK (iOS AUTO-ZOOM ENGELLEME) ==================== */
+        @media (max-width: 767px) {
+            .input-control, .select-control {
+                font-size: 16px;
+            }
+            .container {
+                padding: 0 12px;
+            }
+            .section-card {
+                padding: 15px 14px;
+            }
+            .letters-grid {
+                grid-template-columns: 1fr;
+            }
+            .toast {
+                left: 12px;
+                right: 12px;
+                bottom: 14px;
+                text-align: center;
+            }
+        }
+
+        /* ==================== A4 YAZDIRMA MODU ==================== */
+        #print-container {
+            display: none;
+        }
+
+        @media print {
+            body > *:not(#print-container) {
+                display: none !important;
+            }
+            #print-container {
+                display: block !important;
+                background: #ffffff;
+                color: #000000;
+                padding: 20mm 16mm;
+                font-family: "Times New Roman", Georgia, serif;
+                font-size: 12pt;
+                line-height: 1.7;
+            }
+            #print-container pre {
+                white-space: pre-wrap;
+                font-family: inherit;
+                font-size: inherit;
+                line-height: inherit;
+                margin: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="top-accent-line"></div>
+
+    <!-- ÜST BAŞLIK, KURULUM VE KPI ÖZETİ -->
+    <header class="app-header">
+        <div class="container">
+            <div class="header-top">
+                <div class="brand-wrap">
+                    <h1 class="app-title">Schengen &amp; İtalya Vize Rehberi – Klasik Başvuru Paneli</h1>
+                    <p class="app-subtitle">Klasik Bireysel Turistik Başvuru İçin Adım Adım Hazırlık Sistemi</p>
+                </div>
+                <div class="header-controls">
+                    <span class="save-indicator" id="save-badge">
+                        <span class="save-dot"></span>
+                        <span id="save-badge-text">Kaydedildi</span>
+                    </span>
+                    <button type="button" class="btn btn-danger-ghost btn-sm" onclick="openResetModal()">Sıfırla</button>
+                </div>
+            </div>
+
+            <!-- Hızlı Kurulum Çubuğu -->
+            <div class="setup-bar">
+                <div class="setup-field">
+                    <label class="setup-label" for="setup-profile">Başvuru Profili</label>
+                    <select id="setup-profile" class="select-control" onchange="handleSetupChange()">
+                        <option value="employee">SGK'lı Çalışan (Özel Sektör)</option>
+                        <option value="owner">Şirket Sahibi / İşveren</option>
+                        <option value="public">Kamu Çalışanı / Memur</option>
+                        <option value="retired">Emekli</option>
+                    </select>
+                </div>
+
+                <div class="setup-field">
+                    <label class="setup-label" for="setup-country">Hedef Ülke</label>
+                    <select id="setup-country" class="select-control" onchange="handleSetupChange()">
+                        <option value="İtalya (iDATA)">İtalya (iDATA)</option>
+                        <option value="Fransa (VFS Global)">Fransa (VFS Global)</option>
+                        <option value="Almanya (iDATA)">Almanya (iDATA)</option>
+                        <option value="İspanya (BLS)">İspanya (BLS)</option>
+                        <option value="Yunanistan (Kosmos / VFS)">Yunanistan (Kosmos / VFS)</option>
+                        <option value="Hollanda (VFS Global)">Hollanda (VFS Global)</option>
+                        <option value="Diğer Schengen Ülkesi">Diğer Schengen Ülkesi</option>
+                    </select>
+                </div>
+
+                <div class="setup-field">
+                    <label class="setup-label" for="setup-appointment">Randevu Tarihi</label>
+                    <input type="date" id="setup-appointment" class="input-control" onchange="handleSetupChange()">
+                </div>
+
+                <div class="setup-field">
+                    <label class="setup-label" for="setup-travel-start">Seyahat Başlangıç</label>
+                    <input type="date" id="setup-travel-start" class="input-control" onchange="handleSetupChange()">
+                </div>
+
+                <div class="setup-field">
+                    <label class="setup-label" for="setup-travel-end">Seyahat Bitiş</label>
+                    <input type="date" id="setup-travel-end" class="input-control" onchange="handleSetupChange()">
+                </div>
+            </div>
+
+            <!-- Canlı KPI Özet Şeridi -->
+            <div class="kpi-strip">
+                <div class="kpi-card">
+                    <div class="kpi-head">
+                        <span class="kpi-label">Genel Tamamlanma</span>
+                        <span class="kpi-value" id="kpi-percent" style="color: var(--emerald);">0%</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill" id="kpi-progress-bar"></div>
+                    </div>
+                    <div class="kpi-sub" id="kpi-progress-note">Hazırlığa başlamak için maddeleri işaretleyin.</div>
+                </div>
+
+                <div class="kpi-card">
+                    <div class="kpi-head">
+                        <span class="kpi-label">Tamamlanan Evrak</span>
+                        <span class="kpi-value" id="kpi-count" style="color: var(--navy);">0 / 0</span>
+                    </div>
+                    <div class="kpi-sub" id="kpi-profile-label">Profil: SGK'lı Çalışan (Özel Sektör)</div>
+                </div>
+
+                <div class="kpi-card">
+                    <div class="kpi-head">
+                        <span class="kpi-label">Randevuya Kalan Gün</span>
+                        <span class="kpi-value" id="kpi-days-left">—</span>
+                    </div>
+                    <div class="kpi-sub" id="kpi-appointment-note">Takvimi hesaplamak için randevu tarihi seçin.</div>
+                </div>
+
+                <div class="kpi-card">
+                    <div class="kpi-head">
+                        <span class="kpi-label">İdeal Banka Dökümü Aralığı</span>
+                        <span class="kpi-value" id="kpi-bank-window" style="font-size: 14.5px; color: var(--amber);">Son 2–7 Gün</span>
+                    </div>
+                    <div class="kpi-sub">Randevudan en fazla 15 gün önce alınmalıdır.</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- YAPIŞKAN ÜST SEKME ÇUBUĞU -->
+    <div class="tabs-sticky-bar">
+        <div class="container">
+            <nav class="tabs-nav" aria-label="Ana Sekmeler">
+                <button type="button" class="tab-btn active" id="tab-btn-checklist" onclick="switchTab('checklist')">
+                    <span>1. Evrak Kontrol Listesi</span>
+                    <span class="tab-count" id="tab-badge-checklist">0/0</span>
+                </button>
+                <button type="button" class="tab-btn" id="tab-btn-strategy" onclick="switchTab('strategy')">
+                    <span>2. Zamanlama &amp; En Mantıklı Yöntemler</span>
+                </button>
+                <button type="button" class="tab-btn" id="tab-btn-letter" onclick="switchTab('letter')">
+                    <span>3. Klasik Dilekçe Oluşturucu</span>
+                </button>
+                <button type="button" class="tab-btn" id="tab-btn-folder" onclick="switchTab('folder')">
+                    <span>4. Dosya Dizilim Sırası</span>
+                    <span class="tab-count" id="tab-badge-folder">0/10</span>
+                </button>
+            </nav>
+        </div>
+    </div>
+
+    <!-- ANA İÇERİK -->
+    <main class="main-content">
+        <div class="container">
+
+            <!-- ==================== SEKME 1: EVRAK KONTROL LİSTESİ ==================== -->
+            <section id="panel-checklist" class="tab-panel active">
+                <div class="toolbar-card">
+                    <div class="toolbar-top">
+                        <div class="search-box">
+                            <input type="text" id="checklist-search" class="input-control" placeholder="Evrak, belge veya not içinde ara (örn: sigorta, bordro, banka, pasaport)..." oninput="renderChecklist()">
+                            <button type="button" id="search-clear-btn" class="search-clear" onclick="clearSearch()" aria-label="Aramayı temizle">✕</button>
+                        </div>
+                        <button type="button" class="btn btn-outline btn-sm" onclick="toggleAllPhases()">Aşamaları Aç / Daralt</button>
+                    </div>
+
+                    <div class="filter-pills">
+                        <button type="button" class="filter-pill active" id="filter-all" onclick="setFilter('all')">Tümü</button>
+                        <button type="button" class="filter-pill" id="filter-pending" onclick="setFilter('pending')">Kalanlar</button>
+                        <button type="button" class="filter-pill" id="filter-done" onclick="setFilter('done')">Tamamlananlar</button>
+                        <button type="button" class="filter-pill" id="filter-time" onclick="setFilter('time')">Zaman Hassas (Son 15 Gün)</button>
+                    </div>
+                </div>
+
+                <div id="checklist-container"></div>
+            </section>
+
+            <!-- ==================== SEKME 2: ZAMANLAMA & STRATEJİ REHBERİ ==================== -->
+            <section id="panel-strategy" class="tab-panel">
+                <!-- Dinamik Hazırlık Takvimi -->
+                <div class="section-card">
+                    <h2 class="section-title">Dinamik Hazırlık Takvimi</h2>
+                    <p class="section-subtitle" id="calendar-subtitle">
+                        Üst bardan randevu tarihinizi girdiğinizde her aşama için en güvenli tarih aralıkları otomatik hesaplanır.
+                    </p>
+                    <div class="table-responsive">
+                        <table class="calendar-table">
+                            <thead>
+                                <tr>
+                                    <th style="width: 24%;">Zaman Aralığı</th>
+                                    <th style="width: 26%;">Aşama</th>
+                                    <th>Yapılacak Temel İşlemler</th>
+                                </tr>
+                            </thead>
+                            <tbody id="calendar-tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Vize Reddi Önleyen Altın Kurallar -->
+                <div class="section-card">
+                    <h2 class="section-title">Vize Reddi Önleyen Altın Kurallar</h2>
+                    <p class="section-subtitle">
+                        Konsolosluk değerlendirmelerinde en sık incelenen 5 kritik nokta ve en mantıklı uygulama standartları.
+                    </p>
+                    <div class="strategy-grid">
+                        <article class="strategy-card">
+                            <div class="strategy-head">
+                                <span class="strategy-num">1</span>
+                                <h3 class="strategy-title">Banka Bakiyesi &amp; Hesap Hareketi Stratejisi</h3>
+                            </div>
+                            <ul class="strategy-list">
+                                <li>Uçak ve otel masraflarına ek olarak seyahat süresince günlük en az <strong>80 € – 100 €</strong> karşılığı bakiye (örneğin 7 günlük bir seyahat için <strong>80.000 TL – 100.000 TL</strong> ve üzeri) bulundurun.</li>
+                                <li>Randevudan hemen önce hesaba kaynağı belirsiz toplu nakit girişi yapmaktan kesinlikle kaçının.</li>
+                                <li>Maaş, ticari gelir veya emekli aylığının düzenli yattığı aktif hesap hareketlerini sunun.</li>
+                                <li>Son 3 aylık dökümün her sayfasında banka kaşesi, yetkili ıslak imzası ve ekinde <strong>Banka İmza Sirküleri</strong> bulunmalıdır.</li>
+                            </ul>
+                        </article>
+
+                        <article class="strategy-card">
+                            <div class="strategy-head">
+                                <span class="strategy-num">2</span>
+                                <h3 class="strategy-title">Seyahat Sağlık Sigortası +/- 1 Gün Kuralı</h3>
+                            </div>
+                            <ul class="strategy-list">
+                                <li>Poliçe en az <strong>30.000 €</strong> teminatlı olmalı ve <strong>Tüm Schengen Bölgesi</strong> ibaresini açıkça taşımalıdır.</li>
+                                <li>Saat farkı ve uçuş gecikmelerine karşı poliçe gidiş tarihinden <strong>1 gün önce</strong> başlayıp dönüş tarihinden <strong>1 gün sonra</strong> bitecek şekilde düzenlenmelidir.</li>
+                                <li>Poliçe üzerinde sigorta acentesinin ıslak kaşe/imzası veya doğrulanabilir QR barkod yer almalıdır.</li>
+                            </ul>
+                        </article>
+
+                        <article class="strategy-card">
+                            <div class="strategy-head">
+                                <span class="strategy-num">3</span>
+                                <h3 class="strategy-title">Uçak &amp; Otel Rezervasyon Tutarlılığı</h3>
+                            </div>
+                            <ul class="strategy-list">
+                                <li>Uçak gidiş-dönüş tarihleri ile otel giriş-çıkış tarihleri arasında açıkta tek bir gece bile kalmamalıdır.</li>
+                                <li>Rezervasyonlardaki konuk adı ve soyadı, pasaporttaki yazılışla <strong>birebir</strong> eşleşmelidir.</li>
+                                <li>Ücretsiz iptal seçenekli rezervasyonlar tercih edilebilir; ancak vize değerlendirmesi sonuçlanmadan rezervasyon kesinlikle iptal edilmemelidir.</li>
+                            </ul>
+                        </article>
+
+                        <article class="strategy-card">
+                            <div class="strategy-head">
+                                <span class="strategy-num">4</span>
+                                <h3 class="strategy-title">e-Devlet Karekod &amp; Islak İmza Standartları</h3>
+                            </div>
+                            <ul class="strategy-list">
+                                <li>Tüm e-Devlet belgeleri mutlaka <strong>"Barkodlu Belge Oluştur"</strong> seçeneğiyle PDF olarak indirilmelidir; karekodsuz ekran görüntüleri geçersizdir.</li>
+                                <li>Schengen başvuru formunun hem <strong>3. sayfasındaki</strong> hem de <strong>4. sayfasının en altındaki</strong> imza alanları mavi tükenmez kalemle imzalanmalıdır.</li>
+                                <li>Nüfus kayıt örneği alınırken <em>"Kuruma İbraz"</em> ve <em>"Vukuatlı"</em> seçenekleri eksiksiz işaretlenmelidir.</li>
+                            </ul>
+                        </article>
+
+                        <article class="strategy-card">
+                            <div class="strategy-head">
+                                <span class="strategy-num">5</span>
+                                <h3 class="strategy-title">Ücretler, Ödeme &amp; Randevu Günü Pratikleri</h3>
+                            </div>
+                            <ul class="strategy-list">
+                                <li>Yetişkin Schengen konsolosluk vize harcı <strong>90 €</strong> tutarındadır. iDATA ve birçok merkezde harç gişede yalnızca <strong>nakit TL</strong> (bazı merkezlerde nakit Euro) olarak tahsil edilir.</li>
+                                <li>Evrakları kesinlikle zımbalamayın ve tek tek şeffaf poşet dosyalara koymayın; gişede hızlı kontrol için düz yığın halinde tek dosyada sunun.</li>
+                                <li>Randevu saatinden en az <strong>15 dakika önce</strong> başvuru merkezinde olun; evrak teslimi ve ödeme sonrası biyometri (parmak izi) işlemiyle başvuru tamamlanır.</li>
+                            </ul>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== SEKME 3: KLASİK DİLEKÇE OLUŞTURUCU ==================== -->
+            <section id="panel-letter" class="tab-panel">
+                <div class="section-card">
+                    <h2 class="section-title">Başvuru Sahibi Bilgileri</h2>
+                    <p class="section-subtitle">
+                        Bilgileri girdiğinizde seçili profilinize (<strong id="letter-profile-name">SGK'lı Çalışan</strong>) ve üst bardaki seyahat tarihlerinize uygun resmi dilekçe otomatik oluşturulur.
+                    </p>
+
+                    <div class="petition-form-grid">
+                        <div class="field-group">
+                            <label class="setup-label" for="lf-name">Ad Soyad</label>
+                            <input type="text" id="lf-name" class="input-control" placeholder="Örn: Ahmet Demir" oninput="handleLetterInput()">
+                        </div>
+
+                        <div class="field-group">
+                            <label class="setup-label" for="lf-tc">T.C. Kimlik No</label>
+                            <input type="text" id="lf-tc" class="input-control" placeholder="11 Haneli T.C. No" oninput="handleLetterInput()">
+                        </div>
+
+                        <div class="field-group">
+                            <label class="setup-label" for="lf-passport">Pasaport No</label>
+                            <input type="text" id="lf-passport" class="input-control" placeholder="Örn: U12345678" oninput="handleLetterInput()">
+                        </div>
+
+                        <div class="field-group">
+                            <label class="setup-label" for="lf-cities">Gidilecek Şehirler</label>
+                            <input type="text" id="lf-cities" class="input-control" placeholder="Örn: Roma, Floransa, Venedik" oninput="handleLetterInput()">
+                        </div>
+
+                        <div class="field-group" id="lf-org-wrap">
+                            <label class="setup-label" id="lf-org-label" for="lf-org">İşyeri / Şirket Adı</label>
+                            <input type="text" id="lf-org" class="input-control" placeholder="Örn: Anadolu Teknoloji A.Ş." oninput="handleLetterInput()">
+                        </div>
+
+                        <div class="field-group" id="lf-role-wrap">
+                            <label class="setup-label" id="lf-role-label" for="lf-role">Unvan / Görev</label>
+                            <input type="text" id="lf-role" class="input-control" placeholder="Örn: Proje Uzmanı" oninput="handleLetterInput()">
+                        </div>
+
+                        <div class="field-group" id="lf-hire-wrap">
+                            <label class="setup-label" for="lf-hire">İşe Başlama Tarihi (İzin Yazısı İçin)</label>
+                            <input type="text" id="lf-hire" class="input-control" placeholder="Örn: 15.04.2022" oninput="handleLetterInput()">
+                        </div>
+
+                        <div class="field-group" id="lf-salary-wrap">
+                            <label class="setup-label" for="lf-salary">Aylık Net Maaş (İzin Yazısı İçin)</label>
+                            <input type="text" id="lf-salary" class="input-control" placeholder="Örn: 65.000 TL" oninput="handleLetterInput()">
+                        </div>
+
+                        <div class="field-group">
+                            <label class="setup-label" for="lf-phone">Telefon</label>
+                            <input type="text" id="lf-phone" class="input-control" placeholder="05XX XXX XX XX" oninput="handleLetterInput()">
+                        </div>
+
+                        <div class="field-group">
+                            <label class="setup-label" for="lf-email">E-posta</label>
+                            <input type="email" id="lf-email" class="input-control" placeholder="ornek@eposta.com" oninput="handleLetterInput()">
+                        </div>
+
+                        <div class="field-group">
+                            <label class="setup-label" for="lf-docdate">Dilekçe Tarihi</label>
+                            <input type="text" id="lf-docdate" class="input-control" placeholder="GG.AA.YYYY" oninput="handleLetterInput()">
+                        </div>
+
+                        <div class="field-group full-width">
+                            <label class="setup-label" for="lf-address">İkametgah Adresi</label>
+                            <input type="text" id="lf-address" class="input-control" placeholder="Mahalle, Cadde/Sokak, No, İlçe / İl" oninput="handleLetterInput()">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Canlı Dilekçe Kartları -->
+                <div class="letters-grid">
+                    <!-- Kart 1: Turistik Vize Niyet Dilekçesi -->
+                    <div class="letter-card">
+                        <div class="letter-card-head">
+                            <div>
+                                <div class="letter-card-title">Turistik Vize Niyet Dilekçesi</div>
+                                <div style="font-size: 12px; color: var(--text-muted);">Çıktı alıp mavi tükenmez kalemle imzalayın</div>
+                            </div>
+                            <div class="letter-card-actions">
+                                <button type="button" class="btn btn-outline btn-sm" id="copy-btn-cover" onclick="copyLetter('letter-cover', 'copy-btn-cover')">Metni Kopyala</button>
+                                <button type="button" class="btn btn-navy btn-sm" onclick="printLetter('letter-cover')">A4 Yazdır</button>
+                            </div>
+                        </div>
+                        <pre id="letter-cover" class="letter-preview"></pre>
+                    </div>
+
+                    <!-- Kart 2: İşveren İzin ve Görev Yazısı (Sadece SGK'lı Çalışan Profilinde Görünür) -->
+                    <div class="letter-card" id="hr-letter-card">
+                        <div class="letter-card-head">
+                            <div>
+                                <div class="letter-card-title">İşveren İzin ve Görev Yazısı Şablonu</div>
+                                <div style="font-size: 12px; color: var(--text-muted);">İK / Şirket yetkilisine iletilip antetli kağıda imzalatılır</div>
+                            </div>
+                            <div class="letter-card-actions">
+                                <button type="button" class="btn btn-outline btn-sm" id="copy-btn-hr" onclick="copyLetter('letter-hr', 'copy-btn-hr')">Metni Kopyala</button>
+                                <button type="button" class="btn btn-navy btn-sm" onclick="printLetter('letter-hr')">A4 Yazdır</button>
+                            </div>
+                        </div>
+                        <pre id="letter-hr" class="letter-preview"></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== SEKME 4: DOSYA DİZİLİM SIRASI ==================== -->
+            <section id="panel-folder" class="tab-panel">
+                <div class="folder-reminder">
+                    <div style="flex: 1 1 320px; min-width: 0;">
+                        <strong>Fiziksel Dosya Hazırlama Kuralı:</strong> Evrakları zımbalamayın ve poşet dosyalara tek tek koymayın. Tek bir şeffaf kapaklı dosyaya yukarıdan aşağıya bu sırayla yerleştirin.
+                    </div>
+                    <div class="folder-progress-box" id="folder-progress-text">0 / 10 Dizildi</div>
+                </div>
+
+                <div class="stack-list" id="folder-stack-container"></div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- SIFIRLAMA ONAY MODALI -->
+    <div class="modal-overlay" id="reset-modal" role="dialog" aria-modal="true" aria-labelledby="reset-modal-title">
+        <div class="modal-card">
+            <h3 id="reset-modal-title" style="font-size: 16px; font-weight: 800; color: var(--danger); margin-bottom: 8px;">
+                Tüm Veriler Sıfırlansın mı?
+            </h3>
+            <p style="font-size: 13.5px; color: var(--text-secondary); margin-bottom: 18px;">
+                Tarayıcınızda kayıtlı olan tüm evrak işaretlemeleri, kişisel notlar, dosya dizilim durumu, tarihler ve dilekçe bilgileri temizlenecektir.
+            </p>
+            <div style="display: flex; justify-content: flex-end; gap: 8px;">
+                <button type="button" class="btn btn-outline btn-sm" onclick="closeResetModal()">Vazgeç</button>
+                <button type="button" class="btn btn-danger-ghost btn-sm" onclick="confirmReset()">Evet, Sıfırla</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- YALNIZCA SEÇİLİ DİLEKÇEYİ YAZDIRMA ALANI -->
+    <div id="print-container"></div>
+
+    <!-- BİLDİRİM TOAST -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script>
+        /* ==================== SABİTLER VE PROFİL VERİLERİ ==================== */
+        const STORAGE_KEY = 'schengen_klasik_bireysel_vize_v1';
+
+        const PROFILES = {
+            employee: {
+                label: "SGK'lı Çalışan (Özel Sektör)",
+                orgLabel: "Çalışılan Şirket Adı",
+                orgPlaceholder: "Örn: Anadolu Teknoloji A.Ş.",
+                roleLabel: "Unvan / Görev",
+                rolePlaceholder: "Örn: Yazılım Uzmanı"
+            },
+            owner: {
+                label: "Şirket Sahibi / İşveren",
+                orgLabel: "Şirket / İşletme Unvanı",
+                orgPlaceholder: "Örn: Demir Mimarlık Ltd. Şti.",
+                roleLabel: "Şirketteki Konumunuz",
+                rolePlaceholder: "Örn: Şirket Kurucusu / Ortağı"
+            },
+            public: {
+                label: "Kamu Çalışanı / Memur",
+                orgLabel: "Görev Yapılan Kamu Kurumu",
+                orgPlaceholder: "Örn: T.C. Sağlık Bakanlığı",
+                roleLabel: "Kadro / Görev Unvanı",
+                rolePlaceholder: "Örn: Uzman / Mühendis"
+            },
+            retired: {
+                label: "Emekli",
+                orgLabel: "",
+                orgPlaceholder: "",
+                roleLabel: "",
+                rolePlaceholder: ""
+            }
+        };
+
+        const COUNTRY_CONSULATES = {
+            "İtalya (iDATA)": { consulate: "İTALYA BAŞKONSOLOSLUĞU’NA", countryName: "İtalya", defaultCities: "Roma, Floransa ve Venedik" },
+            "Fransa (VFS Global)": { consulate: "FRANSA BAŞKONSOLOSLUĞU’NA", countryName: "Fransa", defaultCities: "Paris ve Lyon" },
+            "Almanya (iDATA)": { consulate: "ALMANYA FEDERAL CUMHURİYETİ BAŞKONSOLOSLUĞU’NA", countryName: "Almanya", defaultCities: "Berlin ve Münih" },
+            "İspanya (BLS)": { consulate: "İSPANYA BAŞKONSOLOSLUĞU’NA", countryName: "İspanya", defaultCities: "Barselona ve Madrid" },
+            "Yunanistan (Kosmos / VFS)": { consulate: "YUNANİSTAN BAŞKONSOLOSLUĞU’NA", countryName: "Yunanistan", defaultCities: "Atina ve Selanik" },
+            "Hollanda (VFS Global)": { consulate: "HOLLANDA BAŞKONSOLOSLUĞU’NA", countryName: "Hollanda", defaultCities: "Amsterdam ve Rotterdam" },
+            "Diğer Schengen Ülkesi": { consulate: "İLGİLİ BAŞKONSOLOSLUK MAKAMINA", countryName: "Schengen bölgesi", defaultCities: "Avrupa şehirleri" }
+        };
+
+        const TR_MONTHS = [
+            "Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran",
+            "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"
+        ];
+
+        /* ==================== 6 AŞAMA TANIMI ==================== */
+        const PHASES = [
+            {
+                id: 'phase-1',
+                tag: 'Aşama 1',
+                title: 'Temel Kişisel Evraklar & Fotoğraf',
+                desc: 'Tarih geçerliliği sorunu olmayan, hemen ilk gün tamamlanabilecek temel belgeler.'
+            },
+            {
+                id: 'phase-2',
+                tag: 'Aşama 2',
+                title: 'e-Devlet Barkodlu Belgeler',
+                desc: 'Tüm belgeler mutlaka "Barkodlu Belge Oluştur" seçeneğiyle karekodlu PDF olarak alınmalıdır.'
+            },
+            {
+                id: 'phase-3',
+                tag: 'Aşama 3',
+                title: 'Seyahat, Konaklama ve Sigorta',
+                desc: 'Uçak, otel ve 30.000 € teminatlı sağlık sigortası tarihleri birbiriyle tam uyumlu olmalıdır.'
+            },
+            {
+                id: 'phase-4',
+                tag: 'Aşama 4',
+                title: 'Mesleki ve Gelir Evrakları',
+                desc: 'Seçili başvuru profilinize göre dinamik olarak güncellenen çalışma veya emeklilik belgeleri.'
+            },
+            {
+                id: 'phase-5',
+                tag: 'Aşama 5',
+                title: 'Banka Dökümleri, Ek Varlıklar ve Form',
+                desc: 'Banka hesap dökümü randevudan en fazla 15 gün önce (tercihen son 2–7 gün) alınmalıdır.'
+            },
+            {
+                id: 'phase-6',
+                tag: 'Aşama 6',
+                title: 'Randevu Günü Hazırlığı',
+                desc: 'Başvuru merkezine giderken çantanızda eksiksiz bulunması gereken son kalemler.'
+            }
+        ];
+
+        /* ==================== DİNAMİK EVRAK LİSTESİ OLUŞTURUCU ==================== */
+        function getChecklistItemsForProfile(profile) {
+            // Aşama 1: Temel Kişisel Evraklar & Fotoğraf
+            const phase1 = [
+                {
+                    id: 'p1-passport-check',
+                    phase: 'phase-1',
+                    title: 'Pasaport Geçerlilik ve Boş Sayfa Kontrolü',
+                    desc: 'Pasaportunuzun seyahat dönüş tarihinden itibaren en az 3 ay daha geçerli olduğundan, 10 yıldan eski olmadığından ve en az 2 boş vize sayfası bulunduğundan emin olun.',
+                    badge: 'Hemen Hazırlanabilir',
+                    badgeType: 'ready',
+                    timeSensitive: false
+                },
+                {
+                    id: 'p1-passport-copies',
+                    phase: 'phase-1',
+                    title: 'Pasaport Kimlik Sayfası ve Son 3 Yıl Vize Fotokopileri',
+                    desc: 'Mevcut pasaportun fotoğraflı kimlik sayfası ile son 3 yıl içinde alınmış Schengen, İngiltere veya ABD vizelerinin ve giriş-çıkış kaşelerinin (varsa eski pasaport dahil) fotokopilerini çekin.',
+                    badge: 'Hemen Hazırlanabilir',
+                    badgeType: 'ready',
+                    timeSensitive: false
+                },
+                {
+                    id: 'p1-id-copy',
+                    phase: 'phase-1',
+                    title: 'T.C. Kimlik Kartı Fotokopisi',
+                    desc: 'T.C. Kimlik Kartınızın ön ve arka yüzü tek bir A4 sayfasında net görünecek şekilde fotokopisini hazırlayın.',
+                    badge: 'Hemen Hazırlanabilir',
+                    badgeType: 'ready',
+                    timeSensitive: false
+                },
+                {
+                    id: 'p1-biometric-photo',
+                    phase: 'phase-1',
+                    title: '2 Adet Biyometrik Fotoğraf (35x40 mm)',
+                    desc: 'Arka fonu tam beyaz, son 6 ay içinde çekilmiş ve pasaportunuzdaki önceki herhangi bir vizede kesinlikle kullanılmamış 2 adet 35x40 mm biyometrik fotoğraf.',
+                    badge: 'Kritik',
+                    badgeType: 'critical',
+                    timeSensitive: false
+                }
+            ];
+
+            // Aşama 2: e-Devlet Barkodlu Belgeler
+            const sgkPhase2Map = {
+                employee: {
+                    id: 'p2-sgk-employee',
+                    title: 'SGK Tescil ve Hizmet Dökümü / İşyeri Unvan Listesi (4A Barkodlu)',
+                    desc: 'e-Devlet üzerinden "SGK Tescil ve Hizmet Dökümü / İşyeri Unvan Listesi" ekranına girip "Barkodlu Belge Oluştur" seçeneğiyle tüm sayfaları yazdırın.'
+                },
+                owner: {
+                    id: 'p2-sgk-owner',
+                    title: 'SGK 4B (Bağ-Kur) Tescil ve Hizmet Dökümü (Barkodlu)',
+                    desc: 'e-Devlet üzerinden 4B kapsamındaki sigortalılık ve prim kayıtlarınızı gösteren barkodlu hizmet dökümünü indirin.'
+                },
+                public: {
+                    id: 'p2-sgk-public',
+                    title: 'e-Devlet 4C Hizmet Dökümü (Barkodlu)',
+                    desc: 'e-Devlet üzerinden kamu görevlilerine özel 4C Tescil ve Hizmet Dökümü belgesini barkodlu PDF olarak oluşturup yazdırın.'
+                },
+                retired: {
+                    id: 'p2-sgk-retired',
+                    title: 'e-Devlet Barkodlu Emekli Aylık Bilgisi ve Emeklilik Belgesi',
+                    desc: 'e-Devlet üzerinden "Emekli Aylık Bilgisi" ve "SGK Tescil/Emeklilik Kaydı" belgelerini karekodlu PDF olarak indirip çıktı alın.'
+                }
+            };
+
+            const sgkItem = sgkPhase2Map[profile] || sgkPhase2Map.employee;
+
+            const phase2 = [
+                {
+                    id: 'p2-nufus',
+                    phase: 'phase-2',
+                    title: 'Tam Tekmil Vukuatlı Nüfus Kayıt Örneği (Barkodlu)',
+                    desc: 'e-Devlet -> Nüfus Kayıt Örneği Sorgulama ekranında "Vukuatlı Belge: Evet" ve "Kuruma İbraz" seçilerek oluşturulmuş güncel karekodlu çıktı.',
+                    badge: 'Randevudan Son 15 Gün',
+                    badgeType: 'timing',
+                    timeSensitive: true
+                },
+                {
+                    id: 'p2-ikametgah',
+                    phase: 'phase-2',
+                    title: 'Tarihçeli Yerleşim Yeri Belgesi (İkametgah – Barkodlu)',
+                    desc: 'e-Devlet -> Tarihçeli Yerleşim Yeri ve Diğer Adres Belgesi Sorgulama ekranından "Kuruma İbraz" seçilerek alınmış barkodlu ikametgah çıktısı.',
+                    badge: 'Randevudan Son 15 Gün',
+                    badgeType: 'timing',
+                    timeSensitive: true
+                },
+                {
+                    id: sgkItem.id,
+                    phase: 'phase-2',
+                    title: sgkItem.title,
+                    desc: sgkItem.desc,
+                    badge: 'Randevudan Son 15 Gün',
+                    badgeType: 'timing',
+                    timeSensitive: true
+                }
+            ];
+
+            // Aşama 3: Seyahat, Konaklama ve Sigorta
+            const phase3 = [
+                {
+                    id: 'p3-flight',
+                    phase: 'phase-3',
+                    title: 'Gidiş-Dönüş Uçak Bileti / PNR Rezervasyonu',
+                    desc: 'Adınız, soyadınız, uçuş tarihleri ve PNR rezervasyon kodunun açıkça göründüğü gidiş-dönüş ulaşım belgesi. Değerlendirme sonuçlanana kadar aktif kalmalıdır.',
+                    badge: 'Hemen Hazırlanabilir',
+                    badgeType: 'ready',
+                    timeSensitive: false
+                },
+                {
+                    id: 'p3-hotel',
+                    phase: 'phase-3',
+                    title: 'Otel / Konaklama Rezervasyonları',
+                    desc: 'Seyahatinizin ilk gününden dönüş gününe kadar tüm geceleri eksiksiz kapsayan, konuk adı pasaportunuzla birebir aynı olan otel rezervasyon çıktıları.',
+                    badge: 'Kritik',
+                    badgeType: 'critical',
+                    timeSensitive: false
+                },
+                {
+                    id: 'p3-insurance',
+                    phase: 'phase-3',
+                    title: 'Schengen Seyahat Sağlık Sigortası Poliçesi (30.000 €)',
+                    desc: 'En az 30.000 € teminatlı, tüm Schengen bölgesinde geçerli, uçuş tarihinden 1 gün önce başlayıp dönüş tarihinden 1 gün sonra biten ıslak kaşeli/imzalı veya QR kodlu poliçe.',
+                    badge: 'Kritik',
+                    badgeType: 'critical',
+                    timeSensitive: false
+                }
+            ];
+
+            // Aşama 4: Mesleki ve Gelir Evrakları (Profile Göre Dinamik)
+            let phase4 = [];
+            if (profile === 'employee') {
+                phase4 = [
+                    {
+                        id: 'p4-emp-leave',
+                        phase: 'phase-4',
+                        title: 'İşveren İzin ve Görev Yazısı (Antetli, Islak İmzalı & Kaşeli)',
+                        desc: 'Şirket antetli kağıdına yazılmış; işe başlama tarihinizi, unvanınızı, maaşınızı, seyahat tarihlerinde izinli olduğunuzu ve dönüşte görevinize devam edeceğinizi belirten imzalı/kaşeli yazı.',
+                        badge: 'Randevudan Son 15 Gün',
+                        badgeType: 'timing',
+                        timeSensitive: true
+                    },
+                    {
+                        id: 'p4-emp-sgk-entry',
+                        phase: 'phase-4',
+                        title: 'QR Barkodlu SGK İşe Giriş Bildirgesi',
+                        desc: 'İşyerinizin İK/muhasebe biriminden veya e-Devlet üzerinden alınan, üzerinde doğrulama karekodu bulunan güncel SGK İşe Giriş Bildirgesi.',
+                        badge: 'Hemen Hazırlanabilir',
+                        badgeType: 'ready',
+                        timeSensitive: false
+                    },
+                    {
+                        id: 'p4-emp-payroll',
+                        phase: 'phase-4',
+                        title: 'Son 3 Aylık İmzalı ve Kaşeli Maaş Bordroları',
+                        desc: 'Son 3 aya ait, işveren şirket tarafından ıslak imzalanmış ve kaşelenmiş aylık maaş bordroları.',
+                        badge: 'Randevudan Son 15 Gün',
+                        badgeType: 'timing',
+                        timeSensitive: true
+                    },
+                    {
+                        id: 'p4-emp-company-docs',
+                        phase: 'phase-4',
+                        title: 'İşveren Şirket Evrakları (4 Temel Belge)',
+                        desc: 'Çalıştığınız şirkete ait: (1) Son 3 aylık Faaliyet Belgesi, (2) Güncel Vergi Levhası, (3) Ticaret Sicil Gazetesi fotokopisi ve (4) İzin yazısını imzalayan yetkilinin İmza Sirküleri.',
+                        badge: 'Hemen Hazırlanabilir',
+                        badgeType: 'ready',
+                        timeSensitive: false
+                    }
+                ];
+            } else if (profile === 'owner') {
+                phase4 = [
+                    {
+                        id: 'p4-own-activity',
+                        phase: 'phase-4',
+                        title: 'Son 3 Aylık Oda Faaliyet Belgesi',
+                        desc: 'Bağlı bulunduğunuz Ticaret Odası veya Esnaf ve Sanatkarlar Odası’ndan son 3 ay içinde alınmış ıslak imzalı veya e-imzalı/barkodlu güncel Faaliyet Belgesi.',
+                        badge: 'Kritik',
+                        badgeType: 'critical',
+                        timeSensitive: false
+                    },
+                    {
+                        id: 'p4-own-tax',
+                        phase: 'phase-4',
+                        title: 'Güncel Vergi Levhası (Barkodlu)',
+                        desc: 'Son tamamlanan vergi dönemine ait, matrah ve vergi bilgilerini gösteren barkodlu güncel Vergi Levhası çıktısı.',
+                        badge: 'Hemen Hazırlanabilir',
+                        badgeType: 'ready',
+                        timeSensitive: false
+                    },
+                    {
+                        id: 'p4-own-gazette',
+                        phase: 'phase-4',
+                        title: 'Ticaret Sicil Gazetesi Fotokopisi',
+                        desc: 'Şirketin kuruluşunu, ortaklık yapısını ve yetki dağılımını gösteren Ticaret Sicil Gazetesi sayfalarının fotokopisi.',
+                        badge: 'Hemen Hazırlanabilir',
+                        badgeType: 'ready',
+                        timeSensitive: false
+                    },
+                    {
+                        id: 'p4-own-signature',
+                        phase: 'phase-4',
+                        title: 'İmza Sirküleri / İmza Beyannamesi Fotokopisi',
+                        desc: 'Limited veya Anonim şirketler için güncel İmza Sirküleri, şahıs işletmeleri için noter onaylı İmza Beyannamesi fotokopisi.',
+                        badge: 'Hemen Hazırlanabilir',
+                        badgeType: 'ready',
+                        timeSensitive: false
+                    }
+                ];
+            } else if (profile === 'public') {
+                phase4 = [
+                    {
+                        id: 'p4-pub-leave',
+                        phase: 'phase-4',
+                        title: 'Kurumdan Islak İmzalı ve Mühürlü Görev & İzin Yazısı',
+                        desc: 'Bağlı olduğunuz kamu kurumundan alınmış; kadro unvanınızı, görev sürenizi ve seyahat tarihlerindeki yurt dışı izin onayınızı gösteren resmi yazı.',
+                        badge: 'Randevudan Son 15 Gün',
+                        badgeType: 'timing',
+                        timeSensitive: true
+                    },
+                    {
+                        id: 'p4-pub-id',
+                        phase: 'phase-4',
+                        title: 'Kurum Kimlik Kartı Fotokopisi',
+                        desc: 'Aktif kamu görevinizi doğrulayan resmi kurum kimlik kartınızın önlü-arkalı fotokopisi.',
+                        badge: 'Hemen Hazırlanabilir',
+                        badgeType: 'ready',
+                        timeSensitive: false
+                    },
+                    {
+                        id: 'p4-pub-payroll',
+                        phase: 'phase-4',
+                        title: 'Son 3 Aylık Onaylı Maaş Bordroları',
+                        desc: 'e-Devlet (e-Bordro) veya kurum mutemetliğinden alınmış, kurum onaylı/kaşeli son 3 aylık maaş bordroları.',
+                        badge: 'Randevudan Son 15 Gün',
+                        badgeType: 'timing',
+                        timeSensitive: true
+                    }
+                ];
+            } else if (profile === 'retired') {
+                phase4 = [
+                    {
+                        id: 'p4-ret-bank',
+                        phase: 'phase-4',
+                        title: 'Emekli Maaşının Yattığı Banka Hesap Dökümü (Son 3 Aylık)',
+                        desc: 'Emekli aylığınızın düzenli olarak yattığı banka hesabının son 3 aylık hareket dökümü; bankadan ıslak imzalı, kaşeli ve Banka İmza Sirküleri ekli olarak alınmalıdır.',
+                        badge: 'Randevudan Son 15 Gün',
+                        badgeType: 'timing',
+                        timeSensitive: true
+                    },
+                    {
+                        id: 'p4-ret-card',
+                        phase: 'phase-4',
+                        title: 'Emekli Aylık Ödeme Detay Çıktısı (Son 3 Ay)',
+                        desc: 'e-Devlet üzerinden alınan aylık net emekli maaşı ödeme tutarlarını gösteren güncel barkodlu ödeme detay belgesi.',
+                        badge: 'Randevudan Son 15 Gün',
+                        badgeType: 'timing',
+                        timeSensitive: true
+                    }
+                ];
+            }
+
+            // Aşama 5: Banka Dökümleri, Ek Varlıklar ve Form
+            const phase5 = [
+                {
+                    id: 'p5-bank-statement',
+                    phase: 'phase-5',
+                    title: 'Son 3 Aylık Şahsi Banka Hesap Dökümü + Banka İmza Sirküleri',
+                    desc: 'Randevudan en fazla 15 gün önce (tercihen son 2–7 gün) banka şubesinden alınmış, her sayfası ıslak imzalı ve kaşeli son 3 aylık döküm + imzalayan memurun Banka İmza Sirküleri fotokopisi. (Seyahat boyunca günlük en az 80 € – 100 € karşılığı aktif bakiye önerilir).',
+                    badge: 'Randevudan Son 15 Gün',
+                    badgeType: 'timing',
+                    timeSensitive: true
+                },
+                {
+                    id: 'p5-assets',
+                    phase: 'phase-5',
+                    title: 'Ek Varlık Belgeleri (Varsa: Tapu, Araç Ruhsatı, Kira Kontratı)',
+                    desc: 'Adınıza kayıtlı taşınmaz tapusu, araç ruhsatı veya düzenli kira geliri sağlayan kontrat fotokopileri başvurunuzun Türkiye’ye dönüş bağlarını güçlendirir.',
+                    badge: 'Hemen Hazırlanabilir',
+                    badgeType: 'ready',
+                    timeSensitive: false
+                },
+                {
+                    id: 'p5-visa-form',
+                    phase: 'phase-5',
+                    title: 'Schengen Vize Başvuru Formu (3. ve 4. Sayfaları İmzalı)',
+                    desc: 'Eksiksiz doldurulup çıktısı alınmış başvuru formunun hem 3. sayfasındaki hem de 4. sayfasının en altındaki imza kutularını mavi tükenmez kalemle imzalayın.',
+                    badge: 'Kritik',
+                    badgeType: 'critical',
+                    timeSensitive: false
+                },
+                {
+                    id: 'p5-cover-letter',
+                    phase: 'phase-5',
+                    title: 'Islak İmzalı Turistik Niyet Dilekçesi',
+                    desc: '3. sekmedeki Klasik Dilekçe Oluşturucu ile hazırlayıp çıktısını aldığınız, seyahat amacınızı ve geri dönüş taahhüdünüzü içeren mavi kalemle imzalı dilekçe.',
+                    badge: 'Kritik',
+                    badgeType: 'critical',
+                    timeSensitive: false
+                }
+            ];
+
+            // Aşama 6: Randevu Günü Hazırlığı
+            const phase6 = [
+                {
+                    id: 'p6-appointment-slip',
+                    phase: 'phase-6',
+                    title: 'Randevu Onay Belgesi ve Hizmet Ücreti Faturası Çıktısı',
+                    desc: 'E-postanıza gelen randevu onay belgesi ile başvuru merkezi (iDATA / VFS vb.) koordinasyon hizmeti ödeme faturasının çıktısını dosyanın üstüne ekleyin.',
+                    badge: 'Kritik',
+                    badgeType: 'critical',
+                    timeSensitive: false
+                },
+                {
+                    id: 'p6-cash-fee',
+                    phase: 'phase-6',
+                    title: '90 € Konsolosluk Vize Harcı Karşılığı Nakit Hazırlığı',
+                    desc: 'Yetişkin Schengen konsolosluk vize harcı 90 €’dur. Çoğu başvuru merkezinde gişede yalnızca nakit TL (güncel konsolosluk kurundan ~5.000 TL bandı) veya nakit Euro kabul edilir; yanınızda tam/bozuk banknot bulundurun.',
+                    badge: 'Kritik',
+                    badgeType: 'critical',
+                    timeSensitive: false
+                },
+                {
+                    id: 'p6-day-kit',
+                    phase: 'phase-6',
+                    title: 'Pasaport Aslı, Sıralanmış Tek Dosya ve Mavi Tükenmez Kalem',
+                    desc: 'Pasaportunuzun aslını, zımbalanmamış dosyanızı ve gişede olası ek imza/tarih düzeltmeleri için mavi tükenmez kaleminizi yanınıza alın; randevudan 15 dakika önce merkezde olun.',
+                    badge: 'Kritik',
+                    badgeType: 'critical',
+                    timeSensitive: false
+                }
+            ];
+
+            return [...phase1, ...phase2, ...phase3, ...phase4, ...phase5, ...phase6];
+        }
+
+        /* ==================== SEKME 4: 10 ADIMLIK DİZİLİM SIRASI ==================== */
+        function getFolderSteps(profile) {
+            const step7Map = {
+                employee: {
+                    title: "Mesleki ve Gelir Evrakları (SGK'lı Çalışan)",
+                    detail: "Antetli ıslak imzalı İşveren İzin Yazısı, QR Barkodlu SGK İşe Giriş Bildirgesi, Barkodlu 4A Hizmet Dökümü, Son 3 Aylık İmzalı/Kaşeli Maaş Bordroları ve İşveren Şirket Evrakları (Faaliyet Belgesi, Vergi Levhası, Sicil Gazetesi, İmza Sirküleri)."
+                },
+                owner: {
+                    title: "Mesleki ve Şirket Evrakları (Şirket Sahibi / İşveren)",
+                    detail: "Son 3 Aylık Oda Faaliyet Belgesi, Güncel Vergi Levhası, Ticaret Sicil Gazetesi, İmza Sirküleri / Beyannamesi ve Barkodlu SGK 4B (Bağ-Kur) Hizmet Dökümü."
+                },
+                public: {
+                    title: "Kurum ve Gelir Evrakları (Kamu Çalışanı / Memur)",
+                    detail: "Kurumdan Islak İmzalı/Mühürlü Görev ve İzin Yazısı, Kurum Kimlik Kartı Fotokopisi, Son 3 Aylık Onaylı Maaş Bordroları ve Barkodlu 4C Hizmet Dökümü."
+                },
+                retired: {
+                    title: "Emeklilik ve Gelir Evrakları (Emekli)",
+                    detail: "e-Devlet Barkodlu Emekli Aylık Bilgisi ve Emeklilik Belgesi, Son 3 Aylık Ödeme Detayı ve Emekli Maaşının Yattığı Hesap Dökümü."
+                }
+            };
+
+            const s7 = step7Map[profile] || step7Map.employee;
+
+            return [
+                {
+                    id: 'stack-1',
+                    num: 1,
+                    title: 'Pasaport Aslı + 2 Adet Biyometrik Fotoğraf',
+                    detail: 'Pasaportunuzun aslı ve 35x40 mm ölçülerindeki 2 adet biyometrik fotoğraf (fotoğrafları pasaport kapağına zarar vermeyecek şekilde ataşla tutturun).'
+                },
+                {
+                    id: 'stack-2',
+                    num: 2,
+                    title: 'Randevu Onay Belgesi ve Hizmet Ücreti Faturası',
+                    detail: 'Randevu saatinizi ve referans numaranızı gösteren onay çıktısı ile ön ödeme yaptıysanız hizmet bedeli dekontu.'
+                },
+                {
+                    id: 'stack-3',
+                    num: 3,
+                    title: 'Schengen Vize Başvuru Formu',
+                    detail: 'Eksiksiz doldurulmuş, 3. ve 4. sayfaları mavi tükenmez kalemle ıslak imzalanmış başvuru formu.'
+                },
+                {
+                    id: 'stack-4',
+                    num: 4,
+                    title: 'Islak İmzalı Turistik Niyet Dilekçesi',
+                    detail: 'Seyahat amacınızı, tarihlerinizi ve Türkiye’deki düzenli yaşantınıza geri dönüş beyanınızı içeren imzalı dilekçe.'
+                },
+                {
+                    id: 'stack-5',
+                    num: 5,
+                    title: 'Pasaport, Eski Vize ve T.C. Kimlik Fotokopileri',
+                    detail: 'Mevcut pasaport kimlik sayfası, son 3 yıldaki eski vize/kaşe fotokopileri ve T.C. Kimlik Kartı önlü-arkalı fotokopisi.'
+                },
+                {
+                    id: 'stack-6',
+                    num: 6,
+                    title: 'Uçak ve Otel Rezervasyonları',
+                    detail: 'Gidiş-dönüş PNR kodlu uçak rezervasyonu ve seyahatin tüm gecelerini kesintisiz kapsayan konaklama rezervasyonları.'
+                },
+                {
+                    id: 'stack-7',
+                    num: 7,
+                    title: s7.title,
+                    detail: s7.detail
+                },
+                {
+                    id: 'stack-8',
+                    num: 8,
+                    title: 'Seyahat Sağlık Sigortası Poliçesi (30.000 €)',
+                    detail: 'Gidişten 1 gün önce başlayıp dönüşten 1 gün sonra biten, 30.000 € teminatlı tüm Schengen geçerli sigorta poliçesi.'
+                },
+                {
+                    id: 'stack-9',
+                    num: 9,
+                    title: 'Banka Hesap Dökümleri + Banka İmza Sirküleri ve Ek Varlıklar',
+                    detail: 'Randevudan en fazla 15 gün önce alınmış, ıslak imzalı/kaşeli son 3 aylık banka dökümü + Banka İmza Sirküleri + varsa Tapu/Ruhsat fotokopileri.'
+                },
+                {
+                    id: 'stack-10',
+                    num: 10,
+                    title: 'e-Devlet Barkodlu Nüfus ve İkametgah Belgeleri',
+                    detail: 'Tam Tekmil Vukuatlı Nüfus Kayıt Örneği (Barkodlu) ve Tarihçeli Yerleşim Yeri Belgesi (Barkodlu).'
+                }
+            ];
+        }
+
+        /* ==================== UYGULAMA DURUMU (STATE) ==================== */
+        function getTodayFormatted() {
+            const d = new Date();
+            const dd = String(d.getDate()).padStart(2, '0');
+            const mm = String(d.getMonth() + 1).padStart(2, '0');
+            const yyyy = d.getFullYear();
+            return `${dd}.${mm}.${yyyy}`;
+        }
+
+        function createDefaultState() {
+            return {
+                profile: 'employee',
+                country: 'İtalya (iDATA)',
+                appointmentDate: '',
+                travelStart: '',
+                travelEnd: '',
+                checkedItems: {},
+                notes: {},
+                openNotes: {},
+                collapsedPhases: {},
+                checkedFolderSteps: {},
+                letterForm: {
+                    name: '',
+                    tc: '',
+                    passport: '',
+                    cities: 'Roma, Floransa ve Venedik',
+                    org: '',
+                    role: '',
+                    hireDate: '',
+                    salary: '',
+                    phone: '',
+                    email: '',
+                    docDate: getTodayFormatted(),
+                    address: ''
+                }
+            };
+        }
+
+        let state = createDefaultState();
+        let activeFilter = 'all';
+        let saveTimer = null;
+        let toastTimer = null;
+
+        /* ==================== LOCALSTORAGE İŞLEMLERİ ==================== */
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    const def = createDefaultState();
+                    state = {
+                        ...def,
+                        ...parsed,
+                        letterForm: { ...def.letterForm, ...(parsed.letterForm || {}) }
+                    };
+                }
+            } catch (err) {
+                console.error('LocalStorage okunamadı:', err);
+            }
+        }
+
+        function persistState(showSubtleToast = false) {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                flashSaveBadge();
+                if (showSubtleToast) showToast('Değişiklikler kaydedildi');
+            } catch (err) {
+                console.error('LocalStorage yazılamadı:', err);
+            }
+        }
+
+        function flashSaveBadge() {
+            const badgeText = document.getElementById('save-badge-text');
+            if (!badgeText) return;
+            badgeText.textContent = 'Kaydediliyor...';
+            clearTimeout(saveTimer);
+            saveTimer = setTimeout(() => {
+                badgeText.textContent = 'Kaydedildi';
+            }, 450);
+        }
+
+        function showToast(msg) {
+            const el = document.getElementById('toast');
+            el.textContent = msg;
+            el.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                el.classList.remove('show');
+            }, 2400);
+        }
+
+        /* ==================== TARİH YARDIMCILARI ==================== */
+        function parseLocalDate(isoStr) {
+            if (!isoStr || !/^\d{4}-\d{2}-\d{2}$/.test(isoStr)) return null;
+            const [y, m, d] = isoStr.split('-').map(Number);
+            return new Date(y, m - 1, d);
+        }
+
+        function addDays(dateObj, days) {
+            const copy = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate());
+            copy.setDate(copy.getDate() + days);
+            return copy;
+        }
+
+        function formatTrLong(dateObj) {
+            if (!dateObj) return '';
+            return `${dateObj.getDate()} ${TR_MONTHS[dateObj.getMonth()]} ${dateObj.getFullYear()}`;
+        }
+
+        function formatTrShort(dateObj) {
+            if (!dateObj) return '';
+            return `${dateObj.getDate()} ${TR_MONTHS[dateObj.getMonth()]}`;
+        }
+
+        function formatTrNumeric(isoStr) {
+            const d = parseLocalDate(isoStr);
+            if (!d) return '';
+            const dd = String(d.getDate()).padStart(2, '0');
+            const mm = String(d.getMonth() + 1).padStart(2, '0');
+            return `${dd}.${mm}.${d.getFullYear()}`;
+        }
+
+        /* ==================== KURULUM VE KPI GÜNCELLEME ==================== */
+        function syncSetupInputs() {
+            document.getElementById('setup-profile').value = state.profile;
+            document.getElementById('setup-country').value = state.country;
+            document.getElementById('setup-appointment').value = state.appointmentDate;
+            document.getElementById('setup-travel-start').value = state.travelStart;
+            document.getElementById('setup-travel-end').value = state.travelEnd;
+        }
+
+        function handleSetupChange() {
+            const prevCountry = state.country;
+            state.profile = document.getElementById('setup-profile').value;
+            state.country = document.getElementById('setup-country').value;
+            state.appointmentDate = document.getElementById('setup-appointment').value;
+            state.travelStart = document.getElementById('setup-travel-start').value;
+            state.travelEnd = document.getElementById('setup-travel-end').value;
+
+            // Ülke değiştiğinde eğer şehir alanı varsayılan değerdeyse yeni ülkeye uyarla
+            if (prevCountry !== state.country) {
+                const prevDefault = (COUNTRY_CONSULATES[prevCountry] || {}).defaultCities;
+                const nextDefault = (COUNTRY_CONSULATES[state.country] || {}).defaultCities;
+                if (!state.letterForm.cities || state.letterForm.cities === prevDefault) {
+                    state.letterForm.cities = nextDefault || '';
+                    document.getElementById('lf-cities').value = state.letterForm.cities;
+                }
+            }
+
+            persistState();
+            renderAll();
+        }
+
+        function updateKPIs() {
+            const items = getChecklistItemsForProfile(state.profile);
+            const total = items.length;
+            const done = items.filter(i => !!state.checkedItems[i.id]).length;
+            const remaining = total - done;
+            const percent = total > 0 ? Math.round((done / total) * 100) : 0;
+
+            document.getElementById('kpi-percent').textContent = `${percent}%`;
+            document.getElementById('kpi-progress-bar').style.width = `${percent}%`;
+            document.getElementById('kpi-progress-note').textContent =
+                remaining === 0 ? 'Tüm evraklar tamamlandı.' : `${remaining} evrak daha hazırlanacak.`;
+
+            document.getElementById('kpi-count').textContent = `${done} / ${total}`;
+            document.getElementById('kpi-profile-label').textContent = `Profil: ${PROFILES[state.profile].label}`;
+            document.getElementById('tab-badge-checklist').textContent = `${done}/${total}`;
+
+            // Randevu Geri Sayım ve İdeal Banka Dökümü Penceresi
+            const apptDate = parseLocalDate(state.appointmentDate);
+            const daysEl = document.getElementById('kpi-days-left');
+            const noteEl = document.getElementById('kpi-appointment-note');
+            const bankEl = document.getElementById('kpi-bank-window');
+
+            if (apptDate) {
+                const now = new Date();
+                const todayLocal = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+                const diffDays = Math.round((apptDate - todayLocal) / (1000 * 60 * 60 * 24));
+
+                if (diffDays > 0) {
+                    daysEl.textContent = `${diffDays} Gün`;
+                    daysEl.style.color = diffDays <= 7 ? 'var(--amber)' : 'var(--navy)';
+                    noteEl.textContent = `Randevu: ${formatTrLong(apptDate)}`;
+                } else if (diffDays === 0) {
+                    daysEl.textContent = 'Bugün';
+                    daysEl.style.color = 'var(--emerald)';
+                    noteEl.textContent = `Randevu Günü: ${formatTrLong(apptDate)}`;
+                } else {
+                    daysEl.textContent = `${Math.abs(diffDays)} Gün Geçti`;
+                    daysEl.style.color = 'var(--text-muted)';
+                    noteEl.textContent = `Seçilen tarih: ${formatTrLong(apptDate)}`;
+                }
+
+                // İdeal Banka Dökümü Aralığı: Randevudan 7 gün önce -> 2 gün önce
+                const bankStart = addDays(apptDate, -7);
+                const bankEnd = addDays(apptDate, -2);
+                bankEl.textContent = `${formatTrShort(bankStart)} – ${formatTrShort(bankEnd)}`;
+            } else {
+                daysEl.textContent = 'Tarih Seçin';
+                daysEl.style.color = 'var(--text-muted)';
+                noteEl.textContent = 'Takvimi hesaplamak için randevu tarihi girin.';
+                bankEl.textContent = 'Randevudan 2–7 Gün Önce';
+            }
+
+            // Dosya Dizilim Sayacı
+            const steps = getFolderSteps(state.profile);
+            const folderDone = steps.filter(s => !!state.checkedFolderSteps[s.id]).length;
+            document.getElementById('tab-badge-folder').textContent = `${folderDone}/${steps.length}`;
+            document.getElementById('folder-progress-text').textContent = `${folderDone} / ${steps.length} Dizildi`;
+        }
+
+        /* ==================== SEKME 1: EVRAK KONTROL LİSTESİ RENDER ==================== */
+        function renderChecklist() {
+            const container = document.getElementById('checklist-container');
+            const searchInput = document.getElementById('checklist-search');
+            const clearBtn = document.getElementById('search-clear-btn');
+            const query = (searchInput.value || '').trim().toLowerCase();
+            clearBtn.style.display = query ? 'block' : 'none';
+
+            const allItems = getChecklistItemsForProfile(state.profile);
+            let html = '';
+
+            PHASES.forEach(phase => {
+                const phaseItems = allItems.filter(i => i.phase === phase.id);
+                const phaseDoneCount = phaseItems.filter(i => !!state.checkedItems[i.id]).length;
+
+                const filteredItems = phaseItems.filter(item => {
+                    const isChecked = !!state.checkedItems[item.id];
+                    if (activeFilter === 'pending' && isChecked) return false;
+                    if (activeFilter === 'done' && !isChecked) return false;
+                    if (activeFilter === 'time' && !item.timeSensitive) return false;
+
+                    if (query) {
+                        const note = (state.notes[item.id] || '').toLowerCase();
+                        const haystack = `${item.title} ${item.desc} ${note}`.toLowerCase();
+                        if (!haystack.includes(query)) return false;
+                    }
+                    return true;
+                });
+
+                if (filteredItems.length === 0) return;
+
+                const isCollapsed = !!state.collapsedPhases[phase.id] && !query;
+                const allDone = phaseDoneCount === phaseItems.length && phaseItems.length > 0;
+
+                html += `
+                    <div class="phase-card">
+                        <button type="button" class="phase-header ${isCollapsed ? 'collapsed' : ''}" onclick="togglePhase('${phase.id}')">
+                            <div class="phase-head-left">
+                                <div class="phase-meta-row">
+                                    <span class="phase-tag">${phase.tag}</span>
+                                    <span class="phase-progress-badge ${allDone ? 'all-done' : ''}">${phaseDoneCount} / ${phaseItems.length} Tamamlandı</span>
+                                </div>
+                                <div class="phase-title">${phase.title}</div>
+                                <div class="phase-desc">${phase.desc}</div>
+                            </div>
+                            <span class="phase-chevron" aria-hidden="true">▼</span>
+                        </button>
+                        <div class="phase-body ${isCollapsed ? 'hidden' : ''}">
+                            ${filteredItems.map(item => buildDocItemHtml(item)).join('')}
+                        </div>
+                    </div>
+                `;
+            });
+
+            if (!html) {
+                html = `
+                    <div class="section-card" style="text-align: center; padding: 36px 20px;">
+                        <h3 style="font-size: 15.5px; font-weight: 800; margin-bottom: 6px;">Sonuç bulunamadı</h3>
+                        <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 14px;">Arama kelimesini veya seçili filtreyi temizleyerek tüm evrakları görebilirsiniz.</p>
+                        <button type="button" class="btn btn-navy btn-sm" onclick="resetFilters()">Filtreleri Temizle</button>
+                    </div>
+                `;
+            }
+
+            container.innerHTML = html;
+        }
+
+        function buildDocItemHtml(item) {
+            const checked = !!state.checkedItems[item.id];
+            const noteText = state.notes[item.id] || '';
+            const noteOpen = !!state.openNotes[item.id] || noteText.trim().length > 0;
+
+            let badgeClass = 'badge-ready';
+            if (item.badgeType === 'timing') badgeClass = 'badge-timing';
+            if (item.badgeType === 'critical') badgeClass = 'badge-critical';
+
+            const noteBtnLabel = noteOpen
+                ? (noteText.trim() ? 'Notu Gizle' : 'Not Alanını Kapat')
+                : '+ Not Ekle';
+
+            return `
+                <div class="doc-item ${checked ? 'checked' : ''}">
+                    <div class="doc-item-main">
+                        <label class="chk-label" aria-label="${escapeHtml(item.title)}">
+                            <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleDocCheck('${item.id}', this.checked)">
+                            <span class="chk-box">
+                                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            </span>
+                        </label>
+                        <div class="doc-content">
+                            <div class="doc-top-line">
+                                <span class="badge ${badgeClass}">${item.badge}</span>
+                            </div>
+                            <div class="doc-title" onclick="toggleDocCheck('${item.id}', !state.checkedItems['${item.id}'])">
+                                ${escapeHtml(item.title)}
+                            </div>
+                            <p class="doc-desc">${escapeHtml(item.desc)}</p>
+                            <div class="doc-actions-row">
+                                <button type="button" class="note-toggle-btn" onclick="toggleNoteField('${item.id}')">${noteBtnLabel}</button>
+                            </div>
+                            <div class="note-area ${noteOpen ? 'open' : ''}" id="note-area-${item.id}">
+                                <input type="text" class="input-control" id="note-input-${item.id}" value="${escapeHtml(noteText)}" placeholder="Kişisel notunuzu yazın (örn: Şubeden alındı, İK'ya iletildi)..." oninput="updateItemNote('${item.id}', this.value)">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function toggleDocCheck(id, isChecked) {
+            state.checkedItems[id] = isChecked;
+            persistState();
+            updateKPIs();
+            renderChecklist();
+        }
+
+        function toggleNoteField(id) {
+            const currentlyOpen = !!state.openNotes[id] || !!(state.notes[id] && state.notes[id].trim());
+            if (currentlyOpen && !(state.notes[id] && state.notes[id].trim())) {
+                state.openNotes[id] = false;
+            } else {
+                state.openNotes[id] = !state.openNotes[id];
+            }
+            const area = document.getElementById(`note-area-${id}`);
+            if (area) {
+                const isNowOpen = area.classList.toggle('open');
+                if (isNowOpen) {
+                    const input = document.getElementById(`note-input-${id}`);
+                    if (input) input.focus();
+                }
+            }
+        }
+
+        function updateItemNote(id, value) {
+            state.notes[id] = value;
+            persistState();
+        }
+
+        function togglePhase(phaseId) {
+            state.collapsedPhases[phaseId] = !state.collapsedPhases[phaseId];
+            persistState();
+            renderChecklist();
+        }
+
+        function toggleAllPhases() {
+            const anyOpen = PHASES.some(p => !state.collapsedPhases[p.id]);
+            PHASES.forEach(p => {
+                state.collapsedPhases[p.id] = anyOpen;
+            });
+            persistState();
+            renderChecklist();
+        }
+
+        function setFilter(filterKey) {
+            activeFilter = filterKey;
+            ['all', 'pending', 'done', 'time'].forEach(k => {
+                const btn = document.getElementById(`filter-${k}`);
+                if (btn) btn.classList.toggle('active', k === filterKey);
+            });
+            renderChecklist();
+        }
+
+        function clearSearch() {
+            document.getElementById('checklist-search').value = '';
+            renderChecklist();
+        }
+
+        function resetFilters() {
+            document.getElementById('checklist-search').value = '';
+            setFilter('all');
+        }
+
+        /* ==================== SEKME 2: DİNAMİK HAZIRLIK TAKVİMİ ==================== */
+        function renderCalendar() {
+            const tbody = document.getElementById('calendar-tbody');
+            const subtitle = document.getElementById('calendar-subtitle');
+            const apptDate = parseLocalDate(state.appointmentDate);
+
+            let rows = [];
+
+            if (apptDate) {
+                subtitle.innerHTML = `<strong>${formatTrLong(apptDate)}</strong> randevu tarihinize göre en mantıklı ve güvenli hazırlık penceresi aşağıda hesaplanmıştır:`;
+
+                const m1Start = addDays(apptDate, -14);
+                const m1End = addDays(apptDate, -10);
+                const m2Start = addDays(apptDate, -10);
+                const m2End = addDays(apptDate, -7);
+                const m3Start = addDays(apptDate, -6);
+                const m3End = addDays(apptDate, -3);
+                const m4Prep = addDays(apptDate, -1);
+
+                rows = [
+                    {
+                        window: `${formatTrShort(m1Start)} – ${formatTrShort(m1End)}`,
+                        pillClass: '',
+                        stage: '1. Uçak, Otel, Sigorta & Fotoğraf',
+                        tasks: 'Pasaport geçerlilik kontrolünü yapın; 2 adet 35x40 mm biyometrik fotoğraf çektirin. İptal edilebilir uçak/otel rezervasyonlarını ve +/- 1 gün kuralına uygun 30.000 € seyahat sağlık sigortasını tamamlayın.'
+                    },
+                    {
+                        window: `${formatTrShort(m2Start)} – ${formatTrShort(m2End)}`,
+                        pillClass: '',
+                        stage: '2. İşyeri / Kurum Evrakları & e-Devlet',
+                        tasks: 'Profilinize uygun şirket, kurum veya emeklilik belgelerini temin edin. e-Devlet üzerinden karekodlu Vukuatlı Nüfus Kayıt Örneği, Tarihçeli İkametgah ve SGK/Emeklilik dökümünü indirin.'
+                    },
+                    {
+                        window: `${formatTrShort(m3Start)} – ${formatTrShort(m3End)}`,
+                        pillClass: 'amber',
+                        stage: '3. Banka Dökümü & Form İmzaları',
+                        tasks: 'Banka şubesinden son 3 aylık ıslak imzalı/kaşeli hesap dökümünü ve Banka İmza Sirkülerini alın (maksimum 15 gün kuralı). Schengen başvuru formunun 3. ve 4. sayfaları ile Niyet Dilekçesini mavi kalemle imzalayın.'
+                    },
+                    {
+                        window: `${formatTrShort(m4Prep)} & ${formatTrShort(apptDate)}`,
+                        pillClass: 'emerald',
+                        stage: '4. Dosya Tasnifi & Randevu Günü',
+                        tasks: 'Randevudan bir gün önce tüm belgeleri 4. sekmedeki sıraya göre zımbalamadan tek dosyaya dizin. 90 € vize harcı karşılığı nakit tutarı hazırlayıp randevu saatinden 15 dakika önce merkezde olun.'
+                    }
+                ];
+            } else {
+                subtitle.textContent = 'Üst bardan randevu tarihinizi seçtiğinizde bu tablodaki gün aralıkları gerçek takvim tarihlerine dönüşür.';
+                rows = [
+                    {
+                        window: 'Randevudan 10–14 Gün Önce',
+                        pillClass: '',
+                        stage: '1. Uçak, Otel, Sigorta & Fotoğraf',
+                        tasks: 'Pasaport geçerlilik kontrolü, 35x40 mm biyometrik fotoğraf, gidiş-dönüş uçak/otel rezervasyonları ve +/- 1 gün kuralına uygun 30.000 € seyahat sağlık sigortası.'
+                    },
+                    {
+                        window: 'Randevudan 7–10 Gün Önce',
+                        pillClass: '',
+                        stage: '2. İşyeri / Kurum Evrakları & e-Devlet',
+                        tasks: 'Çalışma/izin yazısı, şirket evrakları, bordrolar veya emeklilik belgelerinin temini; e-Devlet barkodlu Nüfus, İkametgah ve SGK dökümlerinin hazırlanması.'
+                    },
+                    {
+                        window: 'Randevudan 3–6 Gün Önce',
+                        pillClass: 'amber',
+                        stage: '3. Banka Dökümü & Form İmzaları',
+                        tasks: 'Bankadan ıslak imzalı, kaşeli ve Banka İmza Sirküleri ekli son 3 aylık dökümün alınması; başvuru formu (3. ve 4. sayfa) ve niyet dilekçesinin mavi kalemle imzalanması.'
+                    },
+                    {
+                        window: 'Randevudan 1 Gün Önce & Randevu Günü',
+                        pillClass: 'emerald',
+                        stage: '4. Dosya Tasnifi & Randevu Günü',
+                        tasks: 'Zımbasız tek dosya dizilimi, 90 € harç karşılığı nakit hazırlığı, pasaport aslı ve randevudan 15 dakika önce başvuru merkezinde bulunma.'
+                    }
+                ];
+            }
+
+            tbody.innerHTML = rows.map(r => `
+                <tr>
+                    <td><span class="date-pill ${r.pillClass}">${r.window}</span></td>
+                    <td><strong>${r.stage}</strong></td>
+                    <td style="color: var(--text-secondary);">${r.tasks}</td>
+                </tr>
+            `).join('');
+        }
+
+        /* ==================== SEKME 3: KLASİK DİLEKÇE OLUŞTURUCU ==================== */
+        function syncLetterInputs() {
+            const lf = state.letterForm;
+            document.getElementById('lf-name').value = lf.name || '';
+            document.getElementById('lf-tc').value = lf.tc || '';
+            document.getElementById('lf-passport').value = lf.passport || '';
+            document.getElementById('lf-cities').value = lf.cities || '';
+            document.getElementById('lf-org').value = lf.org || '';
+            document.getElementById('lf-role').value = lf.role || '';
+            document.getElementById('lf-hire').value = lf.hireDate || '';
+            document.getElementById('lf-salary').value = lf.salary || '';
+            document.getElementById('lf-phone').value = lf.phone || '';
+            document.getElementById('lf-email').value = lf.email || '';
+            document.getElementById('lf-docdate').value = lf.docDate || getTodayFormatted();
+            document.getElementById('lf-address').value = lf.address || '';
+        }
+
+        function handleLetterInput() {
+            state.letterForm = {
+                name: document.getElementById('lf-name').value,
+                tc: document.getElementById('lf-tc').value,
+                passport: document.getElementById('lf-passport').value,
+                cities: document.getElementById('lf-cities').value,
+                org: document.getElementById('lf-org').value,
+                role: document.getElementById('lf-role').value,
+                hireDate: document.getElementById('lf-hire').value,
+                salary: document.getElementById('lf-salary').value,
+                phone: document.getElementById('lf-phone').value,
+                email: document.getElementById('lf-email').value,
+                docDate: document.getElementById('lf-docdate').value,
+                address: document.getElementById('lf-address').value
+            };
+            persistState();
+            renderLetters();
+        }
+
+        function renderLetters() {
+            const profileInfo = PROFILES[state.profile];
+            const countryInfo = COUNTRY_CONSULATES[state.country] || COUNTRY_CONSULATES["İtalya (iDATA)"];
+            const lf = state.letterForm;
+
+            document.getElementById('letter-profile-name').textContent = profileInfo.label;
+
+            // Profil bazlı form alanlarını göster / gizle / uyarla
+            const isRetired = state.profile === 'retired';
+            const isEmployee = state.profile === 'employee';
+
+            document.getElementById('lf-org-wrap').style.display = isRetired ? 'none' : 'flex';
+            document.getElementById('lf-role-wrap').style.display = isRetired ? 'none' : 'flex';
+            document.getElementById('lf-hire-wrap').style.display = isEmployee ? 'flex' : 'none';
+            document.getElementById('lf-salary-wrap').style.display = isEmployee ? 'flex' : 'none';
+            document.getElementById('hr-letter-card').style.display = isEmployee ? 'flex' : 'none';
+
+            if (!isRetired) {
+                document.getElementById('lf-org-label').textContent = profileInfo.orgLabel;
+                document.getElementById('lf-org').placeholder = profileInfo.orgPlaceholder;
+                document.getElementById('lf-role-label').textContent = profileInfo.roleLabel;
+                document.getElementById('lf-role').placeholder = profileInfo.rolePlaceholder;
+            }
+
+            // Metin yer tutucuları
+            const name = (lf.name || '').trim() || '[Ad Soyad]';
+            const tc = (lf.tc || '').trim() || '[T.C. Kimlik No]';
+            const passport = (lf.passport || '').trim() || '[Pasaport No]';
+            const cities = (lf.cities || '').trim() || countryInfo.defaultCities;
+            const org = (lf.org || '').trim() || '[Şirket / Kurum Adı]';
+            const role = (lf.role || '').trim() || '[Unvan / Görev]';
+            const hireDate = (lf.hireDate || '').trim() || '[İşe Başlama Tarihi]';
+            const salary = (lf.salary || '').trim() || '[Aylık Net Maaş]';
+            const phone = (lf.phone || '').trim() || '[Telefon Numarası]';
+            const email = (lf.email || '').trim() || '[E-posta Adresi]';
+            const address = (lf.address || '').trim() || '[İkametgah Adresi]';
+            const docDate = (lf.docDate || '').trim() || getTodayFormatted();
+
+            const startDateStr = formatTrNumeric(state.travelStart) || '[Gidiş Tarihi]';
+            const endDateStr = formatTrNumeric(state.travelEnd) || '[Dönüş Tarihi]';
+
+            // Profile göre orta paragraf
+            let occupationalParagraph = '';
+            let returnClause = 'Türkiye’deki düzenli yaşantıma';
+
+            if (state.profile === 'employee') {
+                occupationalParagraph = `Halihazırda ${org} bünyesinde "${role}" unvanıyla SGK’lı olarak çalışmaktayım. Seyahat tarihlerim için işverenimden onaylı izin yazım, maaş bordrolarım, SGK belgelerim ve şirket evrakları başvuru dosyamda sunulmuştur.`;
+                returnClause = 'Türkiye’deki işime ve düzenli yaşantıma';
+            } else if (state.profile === 'owner') {
+                occupationalParagraph = `Halihazırda Türkiye’de faaliyet gösteren ${org} firmasının ${role} olarak ticari faaliyetlerimi sürdürmekteyim. Güncel faaliyet belgem, vergi levham, ticaret sicil gazetem, imza sirkülerim ve 4B hizmet dökümüm dosyamda yer almaktadır.`;
+                returnClause = 'Türkiye’deki ticari faaliyetlerime ve işimin başına';
+            } else if (state.profile === 'public') {
+                occupationalParagraph = `Halihazırda ${org} bünyesinde "${role}" olarak kamu görevimi sürdürmekteyim. Kurumumdan alınmış resmi görev ve izin yazım, kurum kimlik fotokopim, onaylı maaş bordrolarım ve 4C hizmet dökümüm başvuru dosyamda mevcuttur.`;
+                returnClause = 'Türkiye’deki kamu görevime';
+            } else {
+                occupationalParagraph = `Türkiye’de emekli olarak ikamet etmekteyim. Düzenli emekli aylığı bilgilerimi gösteren e-Devlet barkodlu emeklilik belgelerim ile maaşımın yattığı şahsi banka hesap dökümüm başvuru dosyamda sunulmuştur.`;
+                returnClause = 'Türkiye’deki ikametime ve düzenli yaşantıma';
+            }
+
+            // 1. Turistik Vize Niyet Dilekçesi
+            const coverLetter = `${countryInfo.consulate}
+Tarih: ${docDate}
+
+Konu: Bireysel Turistik Schengen Vizesi Başvurusu Hk.
+
+Sayın Yetkili,
+
+${startDateStr} – ${endDateStr} tarihleri arasında turistik amaçla ${countryInfo.countryName} ülkesine seyahat etmek ve ${cities} şehirlerini ziyaret etmek istiyorum.
+
+${occupationalParagraph}
+
+Seyahatim süresince gerçekleşecek tüm ulaşım, konaklama, yeme-içme, sağlık ve olası acil durum giderlerim tamamen kendi şahsi gelirim ve birikimlerimle karşılanacaktır. Finansal yeterliliğimi kanıtlayan güncel ve ıslak imzalı son 3 aylık banka hesap dökümüm, onaylı gidiş-dönüş uçak ve otel rezervasyonlarım ile 30.000 € teminatlı seyahat sağlık sigortası poliçem dosyamda eksiksiz olarak yer almaktadır.
+
+Planlanan seyahatimin bitiminde ${returnClause} zamanında geri döneceğimi beyan ve taahhüt eder, tarafıma seyahat tarihlerimi kapsayan Schengen turistik vizesinin verilmesi hususunda gereğini saygılarımla arz ederim.
+
+Ad Soyad: ${name}
+T.C. Kimlik No: ${tc}
+Pasaport No: ${passport}
+Telefon: ${phone}
+E-posta: ${email}
+Adres: ${address}
+
+İmza:`;
+
+            document.getElementById('letter-cover').textContent = coverLetter;
+
+            // 2. İşveren İzin ve Görev Yazısı (SGK'lı Çalışan Profili)
+            if (isEmployee) {
+                const hrLetter = `[ŞİRKET ANTETLİ KAĞIDINA BASILIP YETKİLİ TARAFINDAN ISLAK İMZALANIP KAŞELENECEKTİR]
+
+${countryInfo.consulate}
+Tarih: ${docDate}
+
+Konu: Personelimiz ${name} Hakkında Görev ve İzin Onay Yazısı
+
+Sayın Yetkili,
+
+${name} (T.C. Kimlik No: ${tc}, Pasaport No: ${passport}), ${hireDate} tarihinden bu yana şirketimiz ${org} bünyesinde "${role}" pozisyonunda sigortalı olarak görev yapmakta olup aylık net ${salary} maaş almaktadır.
+
+Personelimiz, ${startDateStr} – ${endDateStr} tarihleri arasında turistik amaçla gerçekleştireceği ${countryInfo.countryName} seyahati süresince şirketimiz tarafından izinli sayılacaktır. Seyahatinin ardından şirketimizdeki görevine devam edeceğini beyan eder, vize başvuru işlemlerinde gerekli kolaylığın gösterilmesini arz ederiz.
+
+Saygılarımızla,
+
+${org}
+Yetkili Adı Soyadı / Unvanı
+Şirket Kaşesi ve Islak İmza`;
+
+                document.getElementById('letter-hr').textContent = hrLetter;
+            }
+        }
+
+        function copyLetter(elementId, btnId) {
+            const text = document.getElementById(elementId).textContent;
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.setAttribute('readonly', '');
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                const btn = document.getElementById(btnId);
+                if (btn) {
+                    const oldText = btn.textContent;
+                    btn.textContent = 'Kopyalandı ✓';
+                    setTimeout(() => { btn.textContent = oldText; }, 1800);
+                }
+                showToast('Dilekçe metni panoya kopyalandı');
+            } catch (err) {
+                showToast('Kopyalama başarısız oldu');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function printLetter(elementId) {
+            const text = document.getElementById(elementId).textContent;
+            const printArea = document.getElementById('print-container');
+            printArea.innerHTML = `<pre>${escapeHtml(text)}</pre>`;
+            window.print();
+        }
+
+        /* ==================== SEKME 4: DOSYA DİZİLİM SIRASI RENDER ==================== */
+        function renderFolderSteps() {
+            const container = document.getElementById('folder-stack-container');
+            const steps = getFolderSteps(state.profile);
+
+            container.innerHTML = steps.map(step => {
+                const checked = !!state.checkedFolderSteps[step.id];
+                return `
+                    <label class="stack-item ${checked ? 'checked' : ''}">
+                        <span class="chk-label" style="margin-top: 2px;">
+                            <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleFolderStep('${step.id}', this.checked)">
+                            <span class="chk-box">
+                                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            </span>
+                        </span>
+                        <span class="stack-num">${step.num}</span>
+                        <div style="flex: 1; min-width: 0;">
+                            <div class="stack-title">${escapeHtml(step.title)}</div>
+                            <p class="stack-detail">${escapeHtml(step.detail)}</p>
+                        </div>
+                    </label>
+                `;
+            }).join('');
+        }
+
+        function toggleFolderStep(stepId, isChecked) {
+            state.checkedFolderSteps[stepId] = isChecked;
+            persistState();
+            updateKPIs();
+            renderFolderSteps();
+        }
+
+        /* ==================== SEKME GEÇİŞİ VE SIFIRLAMA ==================== */
+        function switchTab(tabKey) {
+            ['checklist', 'strategy', 'letter', 'folder'].forEach(key => {
+                document.getElementById(`panel-${key}`).classList.toggle('active', key === tabKey);
+                document.getElementById(`tab-btn-${key}`).classList.toggle('active', key === tabKey);
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function openResetModal() {
+            document.getElementById('reset-modal').classList.add('open');
+        }
+
+        function closeResetModal() {
+            document.getElementById('reset-modal').classList.remove('open');
+        }
+
+        function confirmReset() {
+            try {
+                localStorage.removeItem(STORAGE_KEY);
+            } catch (e) {}
+            state = createDefaultState();
+            activeFilter = 'all';
+            document.getElementById('checklist-search').value = '';
+            setFilter('all');
+            syncSetupInputs();
+            syncLetterInputs();
+            renderAll();
+            closeResetModal();
+            showToast('Tüm veriler sıfırlandı');
+        }
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function renderAll() {
+            updateKPIs();
+            renderChecklist();
+            renderCalendar();
+            renderLetters();
+            renderFolderSteps();
+        }
+
+        /* ==================== BAŞLATMA ==================== */
+        window.addEventListener('DOMContentLoaded', () => {
+            loadState();
+            syncSetupInputs();
+            syncLetterInputs();
+            renderAll();
+        });
+    </script>
+</body>
+</html>
